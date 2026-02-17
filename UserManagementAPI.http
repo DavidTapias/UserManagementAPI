@@ -1,0 +1,67 @@
+### Get all users (valid token)
+GET http://localhost:5233/users
+Authorization: Bearer VALID_TOKEN
+Accept: application/json
+
+### Create a valid user (unique email, valid token)
+POST http://localhost:5233/users
+Authorization: Bearer VALID_TOKEN
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Alice",
+  "email": "alice@example.com"
+}
+
+### Try to create another user with the same email (should fail)
+POST http://localhost:5233/users
+Authorization: Bearer VALID_TOKEN
+Content-Type: application/json
+
+{
+  "id": 2,
+  "name": "Bob",
+  "email": "alice@example.com"
+}
+
+### Try to create a user with a different email (should succeed)
+POST http://localhost:5233/users
+Authorization: Bearer VALID_TOKEN
+Content-Type: application/json
+
+{
+  "id": 3,
+  "name": "Charlie",
+  "email": "charlie@example.com"
+}
+
+### Update user with a new unique email (should succeed)
+PUT http://localhost:5233/users
+Authorization: Bearer VALID_TOKEN
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Alice Johnson",
+  "email": "alice.johnson@example.com"
+}
+
+### Try to update user with an email already in use by another user (should fail)
+PUT http://localhost:5233/users
+Authorization: Bearer VALID_TOKEN
+Content-Type: application/json
+
+{
+  "id": 3,
+  "name": "Charlie Brown",
+  "email": "alice.johnson@example.com"
+}
+
+### Delete an existing user (valid token)
+DELETE http://localhost:5233/users?id=1
+Authorization: Bearer VALID_TOKEN
+
+### Try to delete a non-existing user (valid token, should fail)
+DELETE http://localhost:5233/users?id=99
+Authorization: Bearer VALID_TOKEN
